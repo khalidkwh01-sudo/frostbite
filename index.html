@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>frostbite · see it on your table</title>
+<meta name="description" content="Pick a Frostbite flavour, spin the bottle, and place it on your table in AR.">
+<meta name="theme-color" content="#0e1e33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<script type="module" src="js/model-viewer.min.js"></script>
+<style>
+:root{--navy:#0e1e33;--frost:#eaf2f9;--lime:#d7ff1f;--c:#d7ff1f;--soft:#5b6b80}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--frost);color:var(--navy);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+header{background:var(--navy);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 20px 14px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.brand{font:700 30px/1 Fredoka,system-ui,sans-serif;letter-spacing:-.5px}
+.brand b{color:var(--lime);font-weight:700}
+.tag{font-size:14px;color:#c9d6e6;white-space:nowrap}
+main{max-width:720px;margin:0 auto}
+.viewer{position:relative}
+model-viewer{width:100%;height:min(64svh,640px);min-height:380px;background:radial-gradient(120% 80% at 50% 30%,#fff 0%,var(--frost) 70%);--poster-color:transparent;--progress-bar-color:var(--navy)}
+.name{position:absolute;left:20px;top:16px;pointer-events:none}
+.name h1{font:700 clamp(30px,8vw,44px)/1 Fredoka,system-ui,sans-serif;margin:0}
+.name p{margin:6px 0 0;font-size:14px;color:var(--soft);font-weight:600;letter-spacing:.06em}
+.name i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--navy);margin-right:8px;vertical-align:0}
+.ar{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;min-height:54px;padding:0 24px;border:0;border-radius:999px;
+  background:var(--navy);color:#fff;font:600 17px Inter,sans-serif;box-shadow:0 8px 24px #0e1e3340;cursor:pointer;white-space:nowrap}
+.ar svg{width:22px;height:22px}
+.ar span{color:var(--lime)}
+.ar:focus-visible,.pick button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.nophone{position:absolute;left:16px;right:16px;bottom:18px;text-align:center;font-size:14px;color:var(--soft);display:none}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:16px 16px 8px}
+.pick button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:64px;padding:10px 12px;border-radius:14px;border:2px solid transparent;
+  background:#fff;color:var(--navy);font:600 14px/1.2 Inter,sans-serif;text-align:left;cursor:pointer}
+.pick button i{width:22px;height:22px;border-radius:50%;background:var(--sw);box-shadow:inset 0 0 0 1px #0e1e3322}
+.pick button[aria-pressed=true]{border-color:var(--navy)}
+.how{padding:8px 20px 4px;color:var(--soft);font-size:14px}
+.how ol{margin:6px 0 0;padding-left:20px}
+footer{padding:18px 20px calc(24px + env(safe-area-inset-bottom));font-size:13px;color:var(--soft)}
+@media(min-width:720px){.pick{grid-template-columns:repeat(9,minmax(0,1fr))}.pick button{align-items:center;text-align:center;font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="brand">frostbite<b>✦</b></div><div class="tag">We sell goosebumps.</div></header>
+<main>
+  <div class="viewer">
+    <model-viewer id="mv" src="models/apple.glb" alt="A Frostbite sparkling drink bottle you can spin and place in AR"
+      ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-usdz-max-texture-size="2048"
+      camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="1500" rotation-per-second="24deg" interaction-prompt="none"
+      camera-orbit="25deg 78deg 0.68m" camera-target="0m 0.13m 0m" min-camera-orbit="auto auto 0.3m" max-camera-orbit="auto auto 1.4m" shadow-intensity="1" shadow-softness="0.8" environment-image="neutral" exposure="1.05"
+      loading="eager">
+      <button slot="ar-button" class="ar" id="arBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+        View on <span>your table</span>
+      </button>
+    </model-viewer>
+    <div class="name"><h1 id="fname">Apple</h1><p><i></i>SPARKLING · 330 ml</p></div>
+    <div class="nophone" id="nophone">Open this page on your phone to put the bottle on your table.</div>
+  </div>
+
+  <nav class="pick" id="pick" aria-label="Choose a flavour"></nav>
+
+  <div class="how">
+    <strong>Put it on your table</strong>
+    <ol>
+      <li>Pick a flavour and spin it with your finger.</li>
+      <li>Tap <b>View on your table</b> and point your camera at a table.</li>
+      <li>It shows up at real size. Walk around it, take a photo.</li>
+    </ol>
+  </div>
+</main>
+<footer>Sample props for the CST Business Case Sessions · not for sale</footer>
+
+<script>
+{
+  const FLAVOURS = [
+    ['Apple', 'apple', '#d7ff1f'], ['Classic Malt', 'classic-malt', '#d99a4e'], ['Pomegranate', 'pomegranate', '#d94a5e'],
+    ['Strawberry', 'strawberry', '#ff6f86'], ['Pineapple', 'pineapple', '#ffc23d'], ['Raspberry', 'raspberry', '#d6457f'],
+    ['Peach', 'peach', '#ffa07a'], ['Lemon', 'lemon', '#ffe84a'], ['Berry Freeze', 'berry-freeze', '#3d8bff']];
+  const mv = document.getElementById('mv');
+  const pick = document.getElementById('pick');
+  const fname = document.getElementById('fname');
+  pick.innerHTML = FLAVOURS.map(([n, s, c]) =>
+    `<button data-s="${s}" aria-pressed="false" style="--sw:${c}"><i></i>${n}</button>`).join('');
+
+  function show(slug, push) {
+    const f = FLAVOURS.find(x => x[1] === slug) || FLAVOURS[0];
+    if ((mv.getAttribute('src') || '') !== `models/${f[1]}.glb`) mv.setAttribute('src', `models/${f[1]}.glb`);
+    fname.textContent = f[0];
+    document.documentElement.style.setProperty('--c', f[2]);
+    document.title = `frostbite ${f[0]} · see it on your table`;
+    for (const b of pick.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.s === f[1]));
+    if (push && location.hash !== '#' + f[1]) history.replaceState(null, '', '#' + f[1]);
+  }
+  pick.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.s, true); });
+  window.addEventListener('hashchange', () => show(location.hash.slice(1), false));
+  show(location.hash.slice(1), false);
+
+  mv.addEventListener('load', () => {
+    document.getElementById('nophone').style.display = mv.canActivateAR ? 'none' : 'block';
+  });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) mv.removeAttribute('auto-rotate');
+}
+</script>
+</body>
+</html>
